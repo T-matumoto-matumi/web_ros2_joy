@@ -1,23 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ROS 2 Joy Controller</title>
+    <title>Web ROS2 Joy Controller</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Load roslibjs and nipplejs from CDN -->
+    <!-- Scripts for ROS functionalities -->
+    <script src="https://cdn.jsdelivr.net/npm/eventemitter2@6.4.9/lib/eventemitter2.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/roslib@1/build/roslib.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/nipplejs/0.10.1/nipplejs.min.js"></script>
 </head>
-<body>
-    <div id="connection-status" class="disconnected">Disconnected</div>
-    <div id="zone_joystick"></div>
-    <div id="controls">
-        <label for="websocket-url">ROSBridge URL:</label>
-        <input type="text" id="websocket-url" value="ws://192.168.1.10:9090" placeholder="ws://<pc-ip>:9090">
-        <button id="connect-btn">Connect</button>
-    </div>
 
-    <script src="app.js"></script>
+<body>
+    <div id="app">
+        <header>
+            <h1>ROS2 Joy Controller</h1>
+            <div id="connection-status" class="status disconnected">Disconnected</div>
+        </header>
+
+        <div id="config-panel">
+            <input type="text" id="rosbridge-url" placeholder="ws://localhost:9090" value="ws://localhost:9090">
+            <button id="connect-btn">Connect</button>
+        </div>
+
+        <div id="joystick-container">
+            <canvas id="joystick-canvas"></canvas>
+        </div>
+
+        <div id="buttons-container">
+            <button class="joy-btn" data-index="0">A</button>
+            <button class="joy-btn" data-index="1">B</button>
+            <button class="joy-btn" data-index="2">X</button>
+            <button class="joy-btn" data-index="3">Y</button>
+        </div>
+
+        <div id="debug-info">
+            Axes: <span id="axes-val">0.00, 0.00</span>
+        </div>
+    </div>
+    <script src="main.js"></script>
 </body>
+
 </html>
